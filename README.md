@@ -1,5 +1,7 @@
 # NYC Airbnb Analytics Warehouse
 
+**Live dashboard:** https://airbnb-analytics-warehouse-w2kshjjk5jnv9hdkq6b9sp.streamlit.app/ (reads a small export of the gold tables, `demo/warehouse.duckdb`)
+
 A local, end-to-end analytics warehouse built on ten [Inside Airbnb](https://insideairbnb.com/get-the-data/)
 snapshots of New York City (March to November 2026). Raw CSV extracts pass through contract-checked
 ingestion, a dbt-modelled Bronze → Silver → Gold medallion architecture with SCD Type 2 history, and a
