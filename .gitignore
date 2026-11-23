@@ -13,3 +13,6 @@ transform/dbt_packages/
 *.p8
 *.pem
 *.key
+
+# Hosted demo: the tables the dashboard reads (deploy/streamlit/export_demo.py)
+!demo/warehouse.duckdb

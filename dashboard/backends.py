@@ -30,8 +30,15 @@ def backend_name() -> str:
     return name
 
 
+ROOT = Path(__file__).parent.parent
+
+
 def duckdb_path() -> Path:
-    return Path(os.environ.get("AIRBNB_DATA_DIR", Path(__file__).parent.parent / "data")) / "warehouse.duckdb"
+    if "AIRBNB_DATA_DIR" in os.environ:
+        return Path(os.environ["AIRBNB_DATA_DIR"]) / "warehouse.duckdb"
+    full = ROOT / "data" / "warehouse.duckdb"
+    # The hosted demo has no data/ folder; it reads the committed export (deploy/streamlit/export_demo.py).
+    return full if full.exists() else ROOT / "demo" / "warehouse.duckdb"
 
 
 def run_duckdb(sql: str, params: list) -> pd.DataFrame:
